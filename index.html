@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is It My Birthday?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Default NO styling */
+        body.no {
+            background: black;
+        }
+
+        .answer {
+            font-size: 20vw;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        body.no .answer {
+            color: white;
+        }
+
+        /* YES Party styling */
+        body.yes {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0, #ff0080, #7b68ee);
+            background-size: 400% 400%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        body.yes .answer {
+            color: #fff;
+            text-shadow: 0 0 20px #ff0080, 0 0 40px #00ff00, 0 0 60px #0080ff;
+            animation: pulse 0.5s ease-in-out infinite alternate, colorChange 1s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff0080; }
+            25% { color: #ffff00; }
+            50% { color: #00ff00; }
+            75% { color: #00ffff; }
+            100% { color: #ff0080; }
+        }
+
+        /* Flashing lights effect */
+        .light {
+            position: absolute;
+            border-radius: 50%;
+            animation: flash 0.3s ease-in-out infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Confetti-like particles */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="answer" id="answer"></div>
+
+    <script>
+        // Check if today is December 23
+        const today = new Date();
+        const month = today.getMonth(); // 0-11 (11 = December)
+        const day = today.getDate();
+
+        const isBirthday = (month === 11 && day === 23); // December 23
+
+        const body = document.body;
+        const answer = document.getElementById('answer');
+
+        if (isBirthday) {
+            answer.textContent = 'YES';
+            body.classList.add('yes');
+
+            // Create flashing lights
+            for (let i = 0; i < 30; i++) {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.width = Math.random() * 100 + 50 + 'px';
+                light.style.height = light.style.width;
+                light.style.left = Math.random() * 100 + '%';
+                light.style.top = Math.random() * 100 + '%';
+                light.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                light.style.animationDelay = Math.random() * 0.5 + 's';
+                body.appendChild(light);
+            }
+
+            // Create falling particles
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = -Math.random() * 100 + '%';
+                particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                particle.style.animationDuration = Math.random() * 2 + 2 + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                body.appendChild(particle);
+            }
+        } else {
+            answer.textContent = 'NO';
+            body.classList.add('no');
+        }
+    </script>
+</body>
+</html>
